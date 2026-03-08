@@ -1,0 +1,87 @@
+<html>
+<head>
+    <title>iisnode logs</title>
+    <style type="text/css">
+        body
+        {
+            font-family: "Trebuchet MS" , Arial, Helvetica, sans-serif;
+        }
+        table
+        {
+            border-collapse: collapse;
+        }
+        td, th
+        {
+            border: 1px solid lightgray;
+            padding: 3px 7px 2px 7px;
+        }
+        th
+        {
+            text-align: left;
+            padding-top: 5px;
+            padding-bottom: 4px;
+            background-color: Gray;
+            color: #ffffff;
+        }
+        td.stderr
+        {
+            color: Red;
+        }
+    </style>
+</head>
+<body>
+    <table id="logFilesTable">
+        <tr>
+            <th>
+                Computer name
+            </th>
+            <th>
+                PID
+            </th>
+            <th>
+                Type
+            </th>
+            <th>
+                Created
+            </th>
+            <th>
+                Link
+            </th>
+        </tr>
+    </table>
+    <p id="lastUpdated"></p>
+    <script type="text/javascript">
+
+        // this is replaced with actual data at runtime by code in interceptor.js
+        var logFiles = [{"file":"DESKTOP-NE0UVRV-10384-stderr-1772965339187.txt","computername":"DESKTOP-NE0UVRV","pid":10384,"type":"stderr","created":1772965339187},{"file":"DESKTOP-NE0UVRV-10620-stderr-1772965540199.txt","computername":"DESKTOP-NE0UVRV","pid":10620,"type":"stderr","created":1772965540199},{"file":"DESKTOP-NE0UVRV-10712-stderr-1772965541531.txt","computername":"DESKTOP-NE0UVRV","pid":10712,"type":"stderr","created":1772965541531},{"file":"DESKTOP-NE0UVRV-14384-stderr-1772965349449.txt","computername":"DESKTOP-NE0UVRV","pid":14384,"type":"stderr","created":1772965349449},{"file":"DESKTOP-NE0UVRV-15604-stderr-1772965558055.txt","computername":"DESKTOP-NE0UVRV","pid":15604,"type":"stderr","created":1772965558055},{"file":"DESKTOP-NE0UVRV-17084-stderr-1772965348589.txt","computername":"DESKTOP-NE0UVRV","pid":17084,"type":"stderr","created":1772965348589},{"file":"DESKTOP-NE0UVRV-17252-stderr-1772965654009.txt","computername":"DESKTOP-NE0UVRV","pid":17252,"type":"stderr","created":1772965654009},{"file":"DESKTOP-NE0UVRV-19076-stderr-1772965650759.txt","computername":"DESKTOP-NE0UVRV","pid":19076,"type":"stderr","created":1772965650759},{"file":"DESKTOP-NE0UVRV-19192-stderr-1772965340632.txt","computername":"DESKTOP-NE0UVRV","pid":19192,"type":"stderr","created":1772965340632},{"file":"DESKTOP-NE0UVRV-20132-stderr-1772965651664.txt","computername":"DESKTOP-NE0UVRV","pid":20132,"type":"stderr","created":1772965651664},{"file":"DESKTOP-NE0UVRV-5700-stderr-1772965654873.txt","computername":"DESKTOP-NE0UVRV","pid":5700,"type":"stderr","created":1772965654873}];
+        var lastUpdated = 1772965655462;
+        var date = new Date();
+
+        date.setTime(lastUpdated);
+        document.getElementById('lastUpdated').innerHTML = 'Index was last updated ' + date;
+
+        logFiles.sort(function (a, b) {
+            return b.created - a.created;
+        });
+
+        var logFilesTable = document.getElementById("logFilesTable");
+        for (var i = 0; i < logFiles.length; i++) {
+            var logFile = logFiles[i];
+            date.setTime(logFile.created);
+            var row = logFilesTable.insertRow(-1);
+            var computerNameCell = row.insertCell(0);
+            var pidCell = row.insertCell(1);
+            var typeCell = row.insertCell(2);
+            var dateCell = row.insertCell(3);
+            var logCell = row.insertCell(4);
+            computerNameCell.innerHTML = logFile.computername;
+            pidCell.innerHTML = logFile.pid.toString();
+            typeCell.innerHTML = logFile.type;
+            typeCell.setAttribute('class', logFile.type);
+            dateCell.innerHTML = date.toString();
+            logCell.innerHTML = '<a href="' + logFile.file + '">log</a>';
+        };
+
+    </script>
+</body>
+</html>
